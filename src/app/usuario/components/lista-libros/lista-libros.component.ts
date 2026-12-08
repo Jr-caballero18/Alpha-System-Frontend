@@ -25,6 +25,7 @@ interface PrestamoWithRelations extends Prestamo {
 })
 export class ListaLibrosComponent implements OnInit {
   notificaciones: Notificacion[] = [];
+  reservasDisponibles: any[] = [];
   idUsuario: number = 0;
 
   defaultAvatar = '../../../../assets/user_icon.png';
@@ -59,6 +60,7 @@ export class ListaLibrosComponent implements OnInit {
     // 2) Ya con idUsuario, cargar préstamos y notificaciones
     this.loadPrestamos();
     this.cargarNotificaciones();
+    this.cargarReservas();
   }
 
   private cargarNotificaciones(): void {
@@ -87,6 +89,16 @@ export class ListaLibrosComponent implements OnInit {
       // 🔔 Manda el estado al navbar: muestra punto rojo si quedan ≤ 2 días (o ya venció)
       const hay = this.notificaciones.some(n => n.diasRestantes <= 2);
       this.notif.setHayNotificaciones(hay);
+    });
+  }
+
+    private cargarReservas(): void {
+    this.api.getMisReservas().subscribe((res: any) => {
+      if (res?.estatus !== 1) return;
+      this.reservasDisponibles = (res.data || []).filter((r: any) => r.estado === 'disponible');
+      if (this.reservasDisponibles.length) {
+        this.notif.setHayNotificaciones(true);
+      }
     });
   }
 

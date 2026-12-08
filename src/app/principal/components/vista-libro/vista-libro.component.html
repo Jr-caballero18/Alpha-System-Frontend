@@ -30,7 +30,12 @@
             <p-tag severity="secondary" value="{{libroGenero}}"/>
 
         </div>
-        
+
+        <div *ngIf="!libro.cantidad && puedeReservar" class="mt-3">
+            <p-button label="Reservar" icon="pi pi-bookmark" (onClick)="reservar()"></p-button>
+            <p *ngIf="mensajeReserva" class="mt-2">{{ mensajeReserva }}</p>
+        </div>
+
     </div>
   </div>
 </div>

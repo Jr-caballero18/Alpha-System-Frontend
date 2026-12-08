@@ -31,6 +31,8 @@ export class VistaLibroComponent implements OnInit {
     updated_at: '',
   };
   libroGenero: string = '...';
+  puedeReservar = false;
+  mensajeReserva = '';
 
   constructor(
     private modal: NzModalRef,
@@ -75,5 +77,19 @@ export class VistaLibroComponent implements OnInit {
         console.error('Error al obtener el género del libro:', response.mensaje);
       }
     });
+
+        const userData = localStorage.getItem('userData');
+    const user = userData ? JSON.parse(userData) : null;
+    this.puedeReservar = !!user && [1, 2].includes(Number(user.idTipoUsr));
   }
+
+
+    reservar(): void {
+    this.apiService.crearReserva(this.libro.isbn).subscribe({
+      next: (res: any) => this.mensajeReserva = res.mensaje,
+      error: (err: any) => this.mensajeReserva =
+        typeof err?.mensaje === 'string' ? err.mensaje : 'No se pudo reservar.'
+    });
+  }
+
 }

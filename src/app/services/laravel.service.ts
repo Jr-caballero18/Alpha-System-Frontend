@@ -101,6 +101,14 @@ generarSinopsis(titulo: string, autor: string): Observable<any> {
   return this.http.get(`${this.baseUrl}/mis-prestamos`, { headers: this.getAuthHeaders() });
 }
 
+  // ---------- RESERVAS ----------
+  crearReserva(isbn: string): Observable<any> {
+    return this.http.post(`${this.baseUrl}/reservas`, { isbn });
+  }
+
+  getMisReservas(): Observable<any> {
+    return this.http.get(`${this.baseUrl}/mis-reservas`);
+  }
   
 
   // ---------- CIUDADES, ESTADOS, MUNICIPIOS, PAISES ----------

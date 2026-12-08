@@ -21,6 +21,8 @@ import { ConfirmationService, MessageService } from 'primeng/api';
 export class LibroDetallesComponent implements OnInit {
 
   libro: Libro | null = null;
+  puedeReservar = false;
+  mensajeReserva = '';
   sinopsis = 'Cargando sinopsis…';
   generoNombre = '';
   loading = true;
@@ -97,6 +99,10 @@ export class LibroDetallesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    const userData = this.localStorage.getItem('userData');
+    const user = userData ? JSON.parse(userData) : null;
+    this.puedeReservar = !!user && [1, 2].includes(Number(user.idTipoUsr));
+
     // 1) Obtener el ISBN de la ruta
     this.route.paramMap.subscribe(params => {
     const isbn = params.get('libroId');
@@ -321,4 +327,12 @@ abrirConfirmacionGoogle(event: Event) {
   });
 }
 
+reservar(): void {
+  if (!this.libro) return;
+  this.api.crearReserva(this.libro.isbn).subscribe({
+    next: (res: any) => this.mensajeReserva = res.mensaje,
+    error: (err: any) => this.mensajeReserva =
+      typeof err?.mensaje === 'string' ? err.mensaje : 'No se pudo reservar.'
+  });
+}
 }

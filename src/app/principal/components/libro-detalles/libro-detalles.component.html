@@ -110,6 +110,10 @@
                     <span *ngIf="!libro.cantidad" class="Nodisponible"
                       >No hay existencias</span
                     >
+                    <p-button *ngIf="!libro.cantidad && puedeReservar"
+                    label="Reservar" icon="pi pi-bookmark" size="small"
+                    [rounded]="true" (onClick)="reservar()" class="ml-2"></p-button>
+                    <span *ngIf="mensajeReserva" class="ml-2">{{ mensajeReserva }}</span>
                   </div>
                 </div>
                 <div class="calificacion">
