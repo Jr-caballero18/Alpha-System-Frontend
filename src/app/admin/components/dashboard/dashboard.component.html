@@ -1,0 +1,36 @@
+<div class="p-4">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-semibold">Estadísticas</h2>
+    <div class="flex gap-2">
+      <p-button label="Exportar Excel" icon="pi pi-file-excel" severity="success" (onClick)="exportarExcel()" [disabled]="cargando"></p-button>
+      <p-button label="Exportar PDF" icon="pi pi-file-pdf" severity="danger" (onClick)="exportarPDF()" [disabled]="cargando"></p-button>
+    </div>
+  </div>
+
+  <p *ngIf="cargando">Cargando...</p>
+
+  <ng-container *ngIf="!cargando && datos">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="tarjeta"><span>Usuarios</span><strong>{{ totales.usuarios }}</strong></div>
+      <div class="tarjeta"><span>Libros disponibles</span><strong>{{ totales.librosDisponibles }}</strong></div>
+      <div class="tarjeta"><span>Préstamos activos</span><strong>{{ totales.prestamosActivos }}</strong></div>
+      <div class="tarjeta"><span>Préstamos con multa</span><strong>{{ totales.conMulta }}</strong></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="panel">
+        <h3>Préstamos por mes</h3>
+        <p-chart type="bar" [data]="chartMeses" [options]="opciones"></p-chart>
+      </div>
+      <div class="panel">
+        <h3>Libros más prestados</h3>
+        <p-chart type="bar" [data]="chartLibros" [options]="opciones"></p-chart>
+      </div>
+      <div class="panel md:col-span-2">
+        <h3>Usuarios con más multas</h3>
+        <p-chart *ngIf="filasMultas().length; else sinMultas" type="bar" [data]="chartMultas" [options]="opciones"></p-chart>
+        <ng-template #sinMultas><p>No hay multas pendientes.</p></ng-template>
+      </div>
+    </div>
+  </ng-container>
+</div>

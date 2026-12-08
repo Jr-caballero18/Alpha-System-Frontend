@@ -52,7 +52,8 @@ import { InicioAdminComponent } from './components/inicio-admin/inicio-admin.com
 import { TableModule } from 'primeng/table';
 import { PasswordModule } from 'primeng/password';
 import { SpeedDialModule } from 'primeng/speeddial';
-
+import { DashboardComponent } from './components/dashboard/dashboard.component';
+import { ChartModule } from 'primeng/chart';
 @NgModule({
     declarations: [
       FutureComponent,
@@ -68,6 +69,7 @@ import { SpeedDialModule } from 'primeng/speeddial';
       ListaPrestamosComponent,
       ListaPrestamosDetallesComponent,
       InicioAdminComponent,
+      DashboardComponent,
     ],
     imports: [
       SpeedDialModule,
@@ -100,6 +102,7 @@ import { SpeedDialModule } from 'primeng/speeddial';
       PaginatorModule,
       CardModule, 
       ButtonModule,
+      ChartModule,
       InputTextModule,
       KeyFilterModule,
       InputNumberModule,

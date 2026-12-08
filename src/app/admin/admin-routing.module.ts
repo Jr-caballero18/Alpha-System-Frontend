@@ -13,7 +13,7 @@ import { PrestamoComponent } from './components/prestamo/prestamo.component';
 import { ListaPrestamosComponent } from './components/lista-prestamos/lista-prestamos.component';
 import { ListaPrestamosDetallesComponent } from './components/lista-prestamos-detalles/lista-prestamos-detalles.component';
 import { InicioAdminComponent } from './components/inicio-admin/inicio-admin.component';
-
+import { DashboardComponent } from './components/dashboard/dashboard.component';
 
 const routes: Routes = [
   {
@@ -65,9 +65,15 @@ const routes: Routes = [
         component: InicioAdminComponent
       },
       {
+        path: 'dashboard',
+        component: DashboardComponent
+      },
+      {
         path: '**',
         redirectTo: 'inicio'
-      }
+      },
+
+      
     ]
   },
   {

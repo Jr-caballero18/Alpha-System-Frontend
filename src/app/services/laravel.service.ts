@@ -256,6 +256,10 @@ getMetrics(): Observable<any> {
   return this.http.get<any>(`${this.baseUrl}/prestamos/metrics`);
 }
 
+getDashboard(): Observable<any> {
+  return this.http.get<any>(`${this.baseUrl}/dashboard`);
+}
+
 getLibroCompleto(titulo: string, autor: string): Observable<any> {
   return this.http
     .get<{ ok: boolean; data: any }>(
