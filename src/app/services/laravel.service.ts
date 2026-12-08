@@ -97,6 +97,10 @@ generarSinopsis(titulo: string, autor: string): Observable<any> {
     return this.http.request('delete', `${this.baseUrl}/prestamos`, { body: data });
   }
 
+  getMisPrestamos() {
+  return this.http.get(`${this.baseUrl}/mis-prestamos`, { headers: this.getAuthHeaders() });
+}
+
   
 
   // ---------- CIUDADES, ESTADOS, MUNICIPIOS, PAISES ----------

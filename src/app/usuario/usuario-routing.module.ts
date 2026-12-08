@@ -5,6 +5,7 @@ import { NavbarUsuarioComponent } from './components/navbar-usuario/navbar-usuar
 import { PerfilUsuarioComponent } from './components/perfil-usuario/perfil-usuario.component';
 import { PrestamosComponent } from './components/prestamos/prestamos.component';
 import { ListaLibrosComponent } from './components/lista-libros/lista-libros.component';
+import { authGuard } from '../auth.guard';
 
 const routes: Routes = [
   {
@@ -17,7 +18,9 @@ const routes: Routes = [
       },
       {
         path: 'prestamos',
-        component: PrestamosComponent
+        component: PrestamosComponent,
+        canActivate: [authGuard],
+        data: { roles: [2] }
       },
       {
         path: 'libros',

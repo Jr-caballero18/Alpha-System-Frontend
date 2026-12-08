@@ -109,7 +109,7 @@ export class NavbarUsuarioComponent implements OnInit, OnDestroy {
     const id = this.user?.idUsr;
     if (!id) return;
 
-    this.api.getPrestamos().subscribe({
+    this.api.getMisPrestamos().subscribe({
       next: (res: any) => {
         if (res?.estatus !== 1) {
           this.setNotifState(0);

@@ -19,7 +19,7 @@ const routes: Routes = [
     path: 'usuario',
     loadChildren: () => import('./usuario/usuario.module').then(m => m.UsuarioModule),
     canActivate: [authGuard],
-    data: { roles: [2] } // Protege para usuarios normales
+    data: { roles: [2, 3] } // Protege para usuarios normales
   },
   {
     path: '',

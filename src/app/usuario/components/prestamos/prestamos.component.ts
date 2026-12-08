@@ -76,7 +76,7 @@ export class PrestamosComponent implements OnInit {
 
   private loadPrestamos(): void {
     this.loading = true;
-    this.api.getPrestamos().subscribe({
+    this.api.getMisPrestamos().subscribe({
       next: (res: any) => {
         if (res?.estatus !== 1 || !Array.isArray(res.data)) {
           this.loading = false;

@@ -25,11 +25,10 @@ export const authGuard: CanActivateFn = (route, state): boolean | UrlTree => {
 
   const allowedRoles: number[] = route.data['roles'] || [];
 
-  if (allowedRoles.length > 0 && !allowedRoles.includes(user.idTipoUsr)) {
+  if (allowedRoles.length > 0 && !allowedRoles.includes(Number(user.idTipoUsr))) {
     console.warn(`Acceso denegado para el rol ${user.idTipoUsr}`);
     return router.parseUrl('/denegado');
   }
 
-  // ✔️ Acceso permitido
   return true;
 };

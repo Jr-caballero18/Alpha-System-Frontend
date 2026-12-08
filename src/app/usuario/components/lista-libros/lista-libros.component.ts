@@ -62,7 +62,7 @@ export class ListaLibrosComponent implements OnInit {
   }
 
   private cargarNotificaciones(): void {
-    this.api.getPrestamos().subscribe((res: any) => {
+    this.api.getMisPrestamos().subscribe((res: any) => {
       if (res?.estatus !== 1) {
         this.notif.setHayNotificaciones(false);
         return;
@@ -91,7 +91,7 @@ export class ListaLibrosComponent implements OnInit {
   }
 
   private loadPrestamos(): void {
-    this.api.getPrestamos().subscribe((res: any) => {
+    this.api.getMisPrestamos().subscribe((res: any) => {
       if (res?.estatus !== 1) return;
 
       const all: PrestamoWithRelations[] = res.data || [];

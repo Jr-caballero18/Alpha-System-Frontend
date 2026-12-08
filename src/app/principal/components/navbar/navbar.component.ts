@@ -148,21 +148,20 @@ save(severity: string) {
               routerLink: ['/']
           }
         ];
-      } else if (this.user && this.user.idTipoUsr == 2){
-        this.items = [
-          {
-              label: 'Gestor de Usuario',
-              command: () => {
-                  this.update();
-              }
-          },
-          { separator: true },
-          { 
-              label: 'Cerrar sesión', 
-              command: () => this.logout()
-          }
-        ];
-      }
+        } else if (this.user && this.user.idTipoUsr == 2) {
+
+       this.items = [
+
+        { label: 'Mi cuenta', routerLink: ['/usuario'] },
+        { separator: true },
+        { label: 'Cerrar sesión', command: () => this.logout() }
+  ];
+        } else if (this.user && this.user.idTipoUsr == 3) {
+          
+      this.items = [
+        { label: 'Cerrar sesión', command: () => this.logout() }
+  ];
+}
       if (typeof window !== 'undefined') {
   this.iniciarCicloMensajes();
 }

@@ -91,7 +91,7 @@ export class PerfilUsuarioComponent implements OnInit {
   private loadPrestamos(): void {
     this.isLoadingPrestamosList = true;
 
-    this.api.getPrestamos().subscribe({
+    this.api.getMisPrestamos().subscribe({
       next: (res: any) => {
         if (res.estatus !== 1 || !Array.isArray(res.data)) {
           this.isLoadingPrestamosList = false;
