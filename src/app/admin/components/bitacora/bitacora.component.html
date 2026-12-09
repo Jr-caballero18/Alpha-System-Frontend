@@ -1,0 +1,37 @@
+<div class="p-4">
+  <h2 class="text-2xl font-semibold mb-4">Bitácora de auditoría</h2>
+
+  <p-table #tabla [value]="registros" [loading]="cargando" [paginator]="true" [rows]="10"
+           [globalFilterFields]="['quien', 'accion', 'modelo', 'registro_id']" dataKey="idBitacora">
+    <ng-template pTemplate="caption">
+      <input pInputText type="text" placeholder="Buscar por usuario, acción, módulo o id..."
+             (input)="tabla.filterGlobal($any($event.target).value, 'contains')" class="w-full" />
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Fecha</th>
+        <th>Quién</th>
+        <th>Acción</th>
+        <th>Módulo</th>
+        <th>Registro</th>
+        <th>Detalle</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-r>
+      <tr>
+        <td>{{ r.created_at | date:'dd/MM/yyyy HH:mm' }}</td>
+        <td>{{ r.quien }}</td>
+        <td><p-tag [value]="r.accion" [severity]="color(r.accion)"></p-tag></td>
+        <td>{{ r.modelo }}</td>
+        <td>{{ r.registro_id }}</td>
+        <td><div *ngFor="let linea of detalle(r)" class="text-sm">{{ linea }}</div></td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr><td colspan="6">Sin registros.</td></tr>
+    </ng-template>
+  </p-table>
+</div>

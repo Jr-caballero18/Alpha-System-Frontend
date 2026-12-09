@@ -54,6 +54,7 @@ import { PasswordModule } from 'primeng/password';
 import { SpeedDialModule } from 'primeng/speeddial';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
 import { ChartModule } from 'primeng/chart';
+import { BitacoraComponent } from './components/bitacora/bitacora.component';
 @NgModule({
     declarations: [
       FutureComponent,
@@ -70,6 +71,7 @@ import { ChartModule } from 'primeng/chart';
       ListaPrestamosDetallesComponent,
       InicioAdminComponent,
       DashboardComponent,
+      BitacoraComponent,
     ],
     imports: [
       SpeedDialModule,

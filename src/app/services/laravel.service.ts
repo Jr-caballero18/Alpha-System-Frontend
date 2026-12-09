@@ -260,6 +260,10 @@ getDashboard(): Observable<any> {
   return this.http.get<any>(`${this.baseUrl}/dashboard`);
 }
 
+getBitacora(): Observable<any> {
+  return this.http.get<any>(`${this.baseUrl}/bitacora`);
+}
+
 getLibroCompleto(titulo: string, autor: string): Observable<any> {
   return this.http
     .get<{ ok: boolean; data: any }>(

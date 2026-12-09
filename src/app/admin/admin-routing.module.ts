@@ -14,7 +14,7 @@ import { ListaPrestamosComponent } from './components/lista-prestamos/lista-pres
 import { ListaPrestamosDetallesComponent } from './components/lista-prestamos-detalles/lista-prestamos-detalles.component';
 import { InicioAdminComponent } from './components/inicio-admin/inicio-admin.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
-
+import { BitacoraComponent } from './components/bitacora/bitacora.component';
 const routes: Routes = [
   {
     path: '',
@@ -67,6 +67,10 @@ const routes: Routes = [
       {
         path: 'dashboard',
         component: DashboardComponent
+      },
+      {
+        path: 'bitacora',
+        component: BitacoraComponent
       },
       {
         path: '**',
